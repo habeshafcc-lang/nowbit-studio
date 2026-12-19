@@ -1,0 +1,11 @@
+node_modules/
+out/
+public/renders/
+*.blend1
+.env
+.env.*
+*.key
+*.pem
+credentials*.json
+.DS_Store
+Thumbs.db
