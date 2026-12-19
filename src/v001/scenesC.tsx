@@ -145,7 +145,7 @@ export const S9: React.FC = () => {
 export const S10: React.FC = () => {
   const f = useCurrentFrame();
   const shock = at(S.s10, 68.17), y11 = at(S.s10, 69.05), giant = at(S.s10, 70.0), b51 = at(S.s10, 71.28), p40 = at(S.s10, 73.02), nov = at(S.s10, 74.72), ang = at(S.s10, 75.68), m180 = at(S.s10, 77.28), p10 = at(S.s10, 78.94);
-  const card = (x: number): React.CSSProperties => ({ position: "absolute", left: x, width: 470, top: 0, bottom: 0, display: "flex", flexDirection: "column", alignItems: "center", paddingTop: 300 });
+  const card = (x: number): React.CSSProperties => ({ position: "absolute", left: x, width: 470, top: 0, bottom: 0, display: "flex", flexDirection: "column", alignItems: "center", paddingTop: 170 });
   const slide = interpolate(f, [nov - 4, nov + 8], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
   return (
     <AbsoluteFill style={{ background: C.ink }}>
