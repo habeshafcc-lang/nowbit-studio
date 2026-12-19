@@ -9,3 +9,6 @@ public/renders/
 credentials*.json
 .DS_Store
 Thumbs.db
+
+# Audio is rebuilt by audio/*.sh; narration stays out of git
+public/audio/
