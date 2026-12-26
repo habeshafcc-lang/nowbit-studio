@@ -31,7 +31,7 @@ I read titles, view counts, dates and still frames for these Shorts, and one ful
 | Finance-news channels with abstract charts had much lower medians (CNBC about 13K, Business Insider about 7K) | Money is always an object here: coins, a raft, a slide |
 | In 2022 data from Kuaishou, a Chinese short-video app, the most common exit was 1.2 to 1.3 seconds in. Holding viewers for 7 seconds was linked to reach more than holding them for 3 ([summary](https://reelsbot.co/blog/first-three-seconds)) | The impact lands at 0.23 s, and the first answer waits until 6 s |
 | A separate study of 4,983 TikTok hooks found no clear link between particular words and views (same summary) | The hook works with the sound off |
-| The McDonald's Short stops right on the punchline | The last frame matches the first, and the last sentence runs into the first |
+| The McDonald's Short stops right on the punchline | The ending brings back the first scene with its answer, then stops on the final two words |
 
 ## The 15 ideas
 

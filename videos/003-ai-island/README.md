@@ -1,5 +1,5 @@
 # 003: Why AI Companies Pay This Tiny Island Millions
-60.0 s Short, 1080×1920, 30 fps. Compositions: `V003-Island` (video), `V003-Cover` (thumbnail), `IslandTest` (kit check).
+67.6 s Short, 1080×1920, 30 fps. Compositions: `V003-Island` (video), `V003-Cover` (thumbnail), `IslandTest` (kit check).
 
 - `research.md` competitor study and the 15 scored ideas · `script.md` · `storyboard.md` · `sources.md` · `credits.md` · `publish.md`
 

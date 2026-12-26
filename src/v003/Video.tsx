@@ -4,7 +4,7 @@ import { ThreeCanvas } from "@remotion/three";
 import { FONT, P, cl, eo, mix, shk, sp, useFonts } from "../kit3d/core";
 import { Captions } from "./Captions";
 import { Film, SHOTS, shotAt } from "./scenes";
-import { A, W, Z } from "./time";
+import { A, TOTAL, W, Z } from "./time";
 
 const edge = "0 6px 0 rgba(3,8,24,.55), 0 14px 34px rgba(0,0,0,.55)";
 /** Headline that pops on at frame `at` and leaves at `to` */
@@ -52,6 +52,8 @@ export const Island003: React.FC<{ captions?: boolean; audio?: boolean }> = ({ c
       <Big f={f} at={A("no") - 1} to={A("crash") - 2} y={190} size={230} c={P.gold}>NO!</Big>
       <Big f={f} at={A("down") - 1} to={A("lost") - 3} y={150} size={210} c="#ff5050">−97%</Big>
       <Big f={f} at={W("lucky", 4) - 1} to={A("loop") - 2} y={170} size={180} c={P.gold}>LUCKY</Big>
+      <Big f={f} at={W("loop", 7) - 1} to={A("end1") - 4} y={170} size={176} c={P.gold}>MILLIONS</Big>
+      <Big f={f} at={W("end2", 3) - 2} to={TOTAL + 9} y={170} size={176} c={P.gold}>2 LETTERS</Big>
 
       <Src f={f} at={A("ang") + 6} to={A("crazy") - 4}>Anguilla: about 15,000 people. .ai costs $140+ for 2 years.</Src>
       <Src f={f} at={A("africa") + 2} to={A("newl") - 4}>Country codes: ISO 3166 list. AI = Afars and Issas until 1977.</Src>

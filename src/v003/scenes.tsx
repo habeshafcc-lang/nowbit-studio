@@ -6,6 +6,8 @@ import { BOTS, BotPose, Cloud, Globe, Goat, HiKey, Hat, ISLANDER, Island, LetPos
 import { CROWD, Look, Pose, Toy } from "../kit3d/Toy";
 import { Coin, coinG } from "../kit3d/props";
 import { A, TOTAL, W, Z } from "./time";
+/** frame where the ending replays the opening coin slam, so "MILLIONS" lands on the same beat */
+const LE = W("loop", 7) - W("hook1", 4);
 
 type S = React.FC<{ f: number }>;
 const BIG = 3.1, BY = -1.15;
@@ -44,23 +46,24 @@ const silver = () => mat("#e4ecfa", { r: 0.22, m: 0.35, e: "#4a6db0", ei: 0.35 }
 const Queue: React.FC<{ f: number; n: number; at: (i: number) => { p: V3; turn: number; s?: number; pose?: BotPose }; coin?: boolean; walk?: number }> = ({ f, n, at, coin = true, walk = 0.55 }) => <>{Array.from({ length: n }).map((_, i) => { const q = at(i); return <Robot key={i} b={BOTS[i % BOTS.length]} f={f + i * 13} p={q.p} s={q.s ?? 0.8} pose={{ turn: q.turn, walk: f * walk + i, eye: i % 3 === 1 ? "$" : "^", mouth: "smile", handL: [0.55, 0.62, 0.55], handR: [-0.55, 0.62, 0.55], ...q.pose }}>{coin ? <Coin p={[0, 0.98 + 1.1, 0.6]} s={0.8} r={[0, wob(f, 0.7, 0.4, i), 0]} /> : null}</Robot>; })}</>;
 
 /* 1 — a giant robot slams money onto a tiny island */
-const Hook1: S = ({ f }) => {
+const HookShot: React.FC<{ f: number; o?: number }> = ({ f, o = 0 }) => {
   const hit = 7, big = W("hook1", 4) - 2, tiny = W("hook1", 7);
   const bp: V3 = [-0.35, BY, -4.6]; const drop = ei(f, -6, hit); const lift = eo(f, hit + 5, hit + 16), y = f < hit ? mix(3.35, 1.05, drop) : 1.05;
   const hand: V3 = f < hit ? [1.25, y + 1.02, -0.2] : [mix(1.25, 3.1, lift), mix(2.07, 3.6, lift), mix(-0.2, -2.0, lift)];
   const bounce = f < hit ? 0 : Math.max(0, Math.sin((f - hit) / 13 * Math.PI)) * Math.exp(-(f - hit) / 16) * 1.5; const sq = f < hit ? 0 : Math.sin((f - hit) / 4) * 0.12 * Math.exp(-(f - hit) / 7);
   const out = ez(f, big - 4, tiny + 14);
   return (<><Cam p={[mix(HOOK_C0[0], -1.2, out) + shk(f, hit, 0.2), mix(HOOK_C0[1], 7.2, out) + shk(f, hit, 0.22, 12, "y"), mix(HOOK_C0[2], 20.5, out)]} t={[mix(0, 0.2, out), mix(HOOK_T[1], 3.0, out), mix(0, -1.5, out)]} fov={34} />
-    <Day f={f} size={7} /><Island f={f} squash={sq} />
-    <Robot f={f} p={bp} s={BIG} contact={false} legs={false} pose={{ look: [0.35, -0.8], pitch: 0.16, eye: "$", mouth: "smile", leanX: 0.12, handL: toBot(hand, [bp[0], bp[1] - 0.45 * BIG, bp[2]], BIG), handR: [-0.95, -0.2, 0.5] }} />
+    <Day f={f + o} size={7} /><Island f={f + o} squash={sq} />
+    <Robot f={f + o} p={bp} s={BIG} contact={false} legs={false} pose={{ look: [0.35, -0.8], pitch: 0.16, eye: "$", mouth: "smile", leanX: 0.12, handL: toBot(hand, [bp[0], bp[1] - 0.45 * BIG, bp[2]], BIG), handR: [-0.95, -0.2, 0.5] }} />
     <Coin p={[1.2, y + (f >= hit ? bounce * 0.1 : 0), 0.75]} r={[f < hit ? 0.1 : mix(0.1, 0, eo(f, hit, hit + 8)), 0.12, f < hit ? 0 : wob(f, 0.6, 0.06)]} s={1.62} />
-    <Sit f={f} p={[-0.8, 0.42, 0.75]} s={0.72} hop={bounce} pose={{ yaw: 0.45, pitch: -0.12, pupil: [0.8, -0.5], brow: 1, open: f < hit ? 0.35 : 0.85, smile: 0.1, pupilS: 0.7, handL: [0.6, 0.2 + bounce, 0.4], handR: [-0.6, 0.2 + bounce, 0.4] }} />
-    <Goat f={f} p={[0.05, 0.42 + bounce * 1.25, 1.75]} s={0.66} r={[0, -0.5, bounce * 0.4]} pose={{ hop: 0, eyeS: 1.3, look: [0.2, -0.5] }} />
+    <Sit f={f + o} p={[-0.8, 0.42, 0.75]} s={0.72} hop={bounce} pose={{ yaw: 0.45, pitch: -0.12, pupil: [0.8, -0.5], brow: 1, open: f < hit ? 0.35 : 0.85, smile: 0.1, pupilS: 0.7, handL: [0.6, 0.2 + bounce, 0.4], handR: [-0.6, 0.2 + bounce, 0.4] }} />
+    <Goat f={f + o} p={[0.05, 0.42 + bounce * 1.25, 1.75]} s={0.66} r={[0, -0.5, bounce * 0.4]} pose={{ hop: 0, eyeS: 1.3, look: [0.2, -0.5] }} />
     <Splash f={f} at={hit} p={[1.2, 0.4, 0.8]} c="#ffe3a0" n={20} v={5} s={0.2} />
     {f > big ? <Rain f={f - big} n={46} c={[0.2, 0, 0]} r={2.5} h={11} y0={-0.5} s={0.42} /> : null}
     {[[-5.6, -8, 1], [5.6, -7, 2], [-9.6, -13, 3], [9.8, -13, 4], [1.8, -15, 5]].map(([x, z, b], i) => { const up = eo(f, big - 3 + i * 3, big + 15 + i * 3); return <Robot key={i} b={BOTS[b]} f={f + i * 17} p={[x, mix(-9, -1.2, up), z]} s={2.9} contact={false} legs={false} pose={{ turn: x < 0 ? 0.45 : -0.45, look: [0, -0.6], eye: "$", handL: [0.7, 0.75 + wob(f, 1.2, 0.1, i), 0.6], handR: [-0.7, 0.75 + wob(f, 1.2, 0.1, i), 0.6] }}><Coin p={[0, 2.25 + wob(f, 1.2, 0.08, i), 0.65]} s={1.15} /></Robot>; })}
   </>);
 };
+const Hook1: S = ({ f }) => <HookShot f={f} />;
 /* 2 — it doesn't make AI: the goat is the IT department */
 const Hook2: S = ({ f }) => {
   const a = A("hook2") - 3, k = W("hook2", 4) - 1; const err = f >= k;
@@ -281,8 +284,8 @@ const Lost: S = ({ f }) => {
 };
 /* 28 — lucky, and back to the first frame */
 const Lucky: S = ({ f }) => {
-  const a = A("lucky") - 3, k = W("lucky", 4) - 1, l = A("loop") - 2; const back = ez(f, l - 6, TOTAL - 1); const jump = (o: number) => Math.abs(Math.sin(f / 4.6 + o)) * 0.22 * (1 - back);
-  const bp: V3 = [-0.35, mix(-9, BY, eo(f, l - 8, TOTAL - 5)), -4.6]; const cy = mix(3.35, 1.05, ei(TOTAL + 0, TOTAL - 6 + 0, TOTAL + 7)); const hand: V3 = [1.25, mix(9.5, cy + 1.02, back), -0.2];
+  const a = A("lucky") - 3, k = W("lucky", 4) - 1, l = A("loop") - 2; const back = ez(f, l - 6, LE - 1); const jump = (o: number) => Math.abs(Math.sin(f / 4.6 + o)) * 0.22 * (1 - back);
+  const bp: V3 = [-0.35, mix(-9, BY, eo(f, l - 8, LE - 5)), -4.6]; const cy = mix(3.35, 1.05, ei(LE, LE - 6, LE + 7)); const hand: V3 = [1.25, mix(9.5, cy + 1.02, back), -0.2];
   return (<><Cam p={[mix(mix(-1.2, 0.8, eo(f, a, l)), HOOK_C0[0], back), mix(2.6, HOOK_C0[1], back), mix(mix(10.2, 11, eo(f, a, l)), HOOK_C0[2], back)]} t={[0, mix(2.0, HOOK_T[1], back), mix(0.3, 0, back)]} fov={34} /><Day f={f} size={7} /><Island f={f} />
     <Sit f={f} p={[-0.8, 0.42, 0.75]} s={0.72} coconut={back < 0.4} hop={jump(1) * 0.5} pose={{ smile: mix(1, 0.1, back), open: 0.4, brow: mix(0.3, 1, back), yaw: 0.45 * back, pupil: [0.8 * back, -0.5 * back], handL: [0.42, 0.18, 0.6] }} />
     <group position={[0.95, 0.42 + jump(0), mix(0.55, 0.2, back)]} scale={Math.max(0.001, 1 - ei(f, l + 2, l + 12))}><Pair f={f} s={0.86} gap={0.58} a={{ ...joy, lean: -0.1, handL: [0.55, 0.1, 0.4], handR: [-0.8, 0.8, 0.2] }} i={{ ...joy, lean: 0.12, handR: [-0.5, 0.1, 0.4], handL: [0.7, 0.8, 0.2] }} /></group>
@@ -291,12 +294,40 @@ const Lucky: S = ({ f }) => {
     {f > l - 7 ? <Robot f={f} p={bp} s={BIG} contact={false} legs={false} pose={{ look: [0.35, -0.8], pitch: 0.16, eye: "$", leanX: 0.12, handL: toBot(hand, [bp[0], bp[1] - 0.45 * BIG, bp[2]], BIG), handR: [-0.95, -0.2, 0.5] }} /> : null}{f > l - 6 ? <Coin p={[1.2, mix(8.4, cy, back), 0.75]} r={[0.1, 0.12, 0]} s={1.62} /> : null}</>);
 };
 
+/* 29 — the opening again, now with the answer behind it */
+const Again: S = ({ f }) => <HookShot f={f - LE} o={LE} />;
+/* 30 — not buying robots: the customer says no to the bucket machine */
+const NoBots: S = ({ f }) => {
+  const a = A("end1") - 3, k = W("end1", 3) + 4; const d = Math.max(0, f - k) / 30; const fall = (v: V3, i: number): V3 => [v[0] + d * (i % 2 ? 1.8 : -1.5) * (0.4 + i * 0.15), Math.max(0.62, v[1] + d * 1.6 - d * d * 9), v[2] + d * 0.6];
+  return (<><Cam p={[mix(0.9, 0.2, eo(f, a, a + 32)), 2.0 + shk(f, k + 6, 0.06), mix(9.2, 8.4, eo(f, a, a + 32))]} t={[0, 1.6, 0.2]} fov={34} roll={-0.02} /><Day f={f} size={4} /><Island s={1.25} f={f} p={[0, -0.2, -0.6]} hut={false} />
+    <Robot b={BOTS[0]} f={f} p={[-0.7, 0.42, 0.2]} s={1.02} pose={{ turn: 0.35, yaw: Math.sin((f - a) * 0.42) * 0.5, eye: "-", mouth: "flat", look: [0.4, 0], handL: [0.6, 0.55, 0.55], handR: [-0.62, -0.1, 0.35] }} />
+    <group position={fall([0.8, 1.05, 0.4], 1)} rotation={[0, 0, d * 5]}><M g={cyl(0.42, 0.34, 0.75, 32)} m={mat("#8fa8d6", { r: 0.35, m: 0.5 })} /><RBox s={[0.3, 0.2, 0.03]} rad={0.01} m={mat(P.red)} position={[0, 0.02, 0.4]} /></group>
+    <group position={fall([0.8, 1.72, 0.4], 2)} rotation={[0, 0, -d * 7]}><Ball m={mat("#7a4a24", { r: 0.9 })} scale={0.33} />{[-0.12, 0.12].map((x) => <Ball key={x} m={mat(P.white)} position={[x, 0.05, 0.29]} scale={0.085} />)}{[-0.12, 0.12].map((x) => <Ball key={x + 9} m={mat("#101010")} position={[x, 0.05, 0.36]} scale={0.04} />)}<Tube pts={[[0, 0.3, 0], [0.05, 0.5, 0], [-0.05, 0.62, 0]]} rad={0.02} m={mat("#7f8fae")} /></group>
+    {[-1, 1].map((q, i) => <group key={q} position={fall([0.8 + q * 0.58, 1.1, 0.4], 3 + i)} rotation={[0, 0, q * 0.6 + d * 6 * q]}><M g={cyl(0.05, 0.05, 0.6, 10)} m={mat("#a8703c", { r: 0.8 })} /></group>)}
+    <Splash f={f} at={k + 7} p={[0.8, 0.65, 0.5]} c="#ffe3a0" n={12} v={2.4} />
+  </>);
+};
+/* 31 — two letters: they jump out of the sand, everyone celebrates, hold for the last chord */
+const Finale: S = ({ f }) => {
+  const a = A("end2") - 3, t1 = W("end2", 2) - 2, t2 = W("end2", 3) - 2; const u1 = sp(f, t1, 0.5, 1), u2 = sp(f, t2, 0.5, 1), on = cl(u2); const cool = f > t2 + 14, hop = (o: number) => Math.abs(Math.sin((f - t2) / 5 + o)) * 0.2 * on;
+  const rumble = f < t1 ? wob(f, 20, 0.03) * cl((f - a) / 16) : 0;
+  return (<><Cam p={[mix(-0.9, 0.35, eo(f, a, TOTAL)) + shk(f, t1 + 2, 0.1) + rumble, mix(2.1, 2.7, eo(f, t1, TOTAL)) + shk(f, t2 + 2, 0.14, 12, "z"), mix(mix(11, 10.4, eo(f, a, t1)), 13.3, eo(f, t2 - 2, TOTAL - 8))]} t={[0, mix(1.5, 2.5, eo(f, t2 - 2, TOTAL - 8)), 0]} fov={34} /><Day f={f} size={7} /><Rays f={f * 1.5} o={0.3 * cl(u1)} y={2.4} z={-9} /><Island s={1.15} f={f} p={[0, -0.12, -0.3]} hut={false} />
+    {[[-3.9, -7, 1], [3.9, -7, 2], [0, -9.5, 0]].map(([x, z, b], i) => <Robot key={i} b={BOTS[b]} f={f + i * 17} p={[x, mix(-8, i === 2 ? 0.6 : -0.9, eo(f, t2 + i * 3, t2 + 18 + i * 3)), z]} s={2.3} contact={false} legs={false} pose={{ turn: x === 0 ? 0 : x < 0 ? 0.4 : -0.4, look: [0, -0.6], eye: "$", handL: [0.7, 0.75 + wob(f, 1.2, 0.1, i), 0.6], handR: [-0.7, 0.75 + wob(f, 1.2, 0.1, i), 0.6] }}><Coin p={[0, 2.25 + wob(f, 1.2, 0.08, i), 0.65]} s={1.15} /></Robot>)}
+    {f >= t1 ? <Letter ch="A" f={f} p={[-0.5, mix(-2.2, 0.36, u1) + hop(0), 0.35]} s={0.92} pose={{ ...joy, shades: cool, open: 0.5 * cl(u1), handR: [-0.85, 0.8, 0.2], pupil: [0.3, 0] }} /> : null}{f >= t2 ? <Letter ch="I" f={f} p={[0.6, mix(-2.2, 0.42, u2) + hop(1), 0.35]} s={0.92} pose={{ ...joy, shades: cool, open: 0.5 * cl(u2), handL: [0.65, 0.85, 0.2], pupil: [-0.3, 0] }} /> : null}
+    <Toy look={ISLANDER} f={f} p={[-1.42, 0.36 + hop(2) * 0.8, 1.15]} s={0.62} pose={{ turn: f < t2 ? 0.7 : 0.2, smile: 1, open: mix(0.15, 0.7, on), brow: 0.8, pupil: [f < t2 ? 0.8 : 0.2, f < t1 ? 0.5 : -0.1], handL: [0.6, mix(-0.2, 0.95, on), 0.3], handR: [-0.6, mix(-0.2, 0.95, on), 0.3] }}><Hat y={1.95} /></Toy>
+    <Goat f={f} p={[1.35, 0.36 + hop(3), 1.4]} s={0.62} r={[0, Math.PI + 0.5, 0]} pose={{ chew: f * 0.6, eyeS: 1.2 }} />
+    {[0, 1, 2, 3].map((i) => <Splash key={i} f={f} at={a + 3 + i * 4} p={[i % 2 ? 0.6 : -0.5, 0.42, 0.7]} c="#ffd27a" n={9} v={2.2} s={0.12} />)}
+    <Splash f={f} at={t1} p={[-0.5, 0.42, 0.8]} c="#ffd27a" n={22} v={6} s={0.18} /><Splash f={f} at={t2} p={[0.6, 0.42, 0.8]} c="#ffd27a" n={22} v={6} s={0.18} />
+    {f > t2 + 4 ? <Rain f={f - t2} n={44} c={[0, 0, -0.4]} r={2.8} h={10} y0={0.1} s={0.38} seed="fin" /> : null}</>);
+};
+
 /** [first frame, shot, transition] — cuts land just before the word that names them */
 export const SHOTS: [number, S, string][] = [
   [0, Hook1, "cut"], [A("hook2") - 3, Hook2, "whip"], [A("hook3") - 2, Hook3, "cut"], [A("what") - 3, What, "whip"], [A("two") - 2, Two, "smash"], [A("every") - 4, World, "flash"], [A("dot") - 3, Name, "whip"],
   [A("crazy") - 3, Crazy, "dark"], [A("africa") - 4, Africa, "whip"], [A("free") - 3, Free, "flash"], [A("newl") - 3, NewL, "smash"], [A("home") - 3, Home, "dark"], [A("eight") - 3, Arrive, "flash"], [A("notice") - 3, Notice, "cut"],
   [A("gpt") - 3, Boom, "whip"], [A("m80a") - 3, Rush, "whip"], [A("per") - 3, Per, "whip"], [A("sept") - 3, Pres, "dark"], [A("super") - 3, Super, "smash"], [A("guess") - 3, Guess, "whip"], [A("slo") - 3, Slo, "flash"],
   [A("ran") - 3, Ran, "whip"], [A("jump") - 3, Jump, "whip"], [A("over") - 3, Over, "dark"], [A("crash") - 2, Crash, "whip"], [A("lost") - 3, Lost, "whip"], [A("lucky") - 3, Lucky, "flash"],
+  [LE, Again, "cut"], [A("end1") - 3, NoBots, "whip"], [A("end2") - 3, Finale, "cut"],
 ];
 export const shotAt = (f: number) => { let i = 0; while (i + 1 < SHOTS.length && f >= SHOTS[i + 1][0]) i++; return i; };
 export const Film: React.FC<{ f: number }> = ({ f }) => { const C = SHOTS[shotAt(f)][1]; return <C key={shotAt(f)} f={f} />; };

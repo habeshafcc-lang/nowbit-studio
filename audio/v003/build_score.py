@@ -82,8 +82,18 @@ groove(A("crash")-.1,A("down")-.05,ch=MIN,drums=2,comp="pizz",g=.95)
 for i,(r,c_) in enumerate([(41,[60,65,69]),(43,[62,67,71])]): put(mu,pad(c_+[r],.85+.3),A("lost")-.08+i*.8,.95)
 k=0; t=A("lost")-.05
 while t<A("lucky")-.1: put(mu,pan([72,76,79,76,74,79,83,79][k%8]),t,.34,(-1)**k*.4); t+=B/2; k+=1
-groove(A("lucky")-.08,D,drums=2,comp="pan",lead="brass",g=1.08)
-for t,ms,g in [(.2,[36,48,55,64,67],1.),(A("two")-.04,[41,53,60,65,69],1.05),(W("two",1)-.04,[48,55,64,67,72,76],1.25),(A("crazy")-.05,[33,45,51,57],1.),(A("africa")-.05,[41,53,60,65],.7),(W("free",12),[46,58,65,70,74],1.),(W("gpt",2)-.02,[43,55,62,67,71,74],1.2),(W("m80",4),[50,62,66,69,74],1.),(W("pres",4)+.2,[33,45,51,57],1.1),(A("slo")-.04,[41,53,60,65,69,72],1.2),(A("no")-.03,[48,55,60,64,67,72],1.2),(W("down",1),[33,45,51,57],1.1),(W("lucky",4),[48,60,64,67,72,76],1.1)]: put(mu,brass(ms,.7),t,.78*g); put(lo,kick(),t,.9*g)
+SLAM=W("loop",7)-W("hook1",4)+7/30   # the opening coin slam comes back
+groove(A("lucky")-.08,SLAM-.05,drums=2,comp="pan",lead="brass",g=1.08)
+groove(SLAM,A("end1")-.1,drums=2,lead="brass",g=1.08)
+groove(A("end1")-.1,A("end2")-.1,drums=1,comp="pizz",g=.95)
+tick(A("end2")-.1,W("end2",2)-.1,60)
+# final chord: rings out fully before the video ends
+END=W("end2",3)-.04
+for m in(36,48): put(lo,bass(m,1.5),END,.8)
+put(mu,brass([48,55,60,64,67,72,76],1.5),END,1.0); put(mu,pad([60,64,67,72],1.7),END,.7); put(lo,kick(),END,1.)
+for q,m in enumerate([72,76,79,84,88,91,96]): put(mu,pan(m,1.2),END+.12+q*.085,.42,(-1)**q*.4)
+put(dr,hat(True),END,.7,.2)
+for t,ms,g in [(.2,[36,48,55,64,67],1.),(A("two")-.04,[41,53,60,65,69],1.05),(W("two",1)-.04,[48,55,64,67,72,76],1.25),(A("crazy")-.05,[33,45,51,57],1.),(A("africa")-.05,[41,53,60,65],.7),(W("free",12),[46,58,65,70,74],1.),(W("gpt",2)-.02,[43,55,62,67,71,74],1.2),(W("m80",4),[50,62,66,69,74],1.),(W("pres",4)+.2,[33,45,51,57],1.1),(A("slo")-.04,[41,53,60,65,69,72],1.2),(A("no")-.03,[48,55,60,64,67,72],1.2),(W("down",1),[33,45,51,57],1.1),(W("lucky",4),[48,60,64,67,72,76],1.1),(SLAM,[36,48,55,64,67],1.),(W("end2",2)-.04,[41,53,60,65,69],1.05)]: put(mu,brass(ms,.7),t,.78*g); put(lo,kick(),t,.9*g)
 music=rev(mu,1.2,.24)+rev(dr,.5,.1)+lo
 # ---- sound effects
 S=np.zeros((N,2))
@@ -173,9 +183,19 @@ c(fall(A("down")-A("crash")+.65),A("crash")+.35,.9); c(crowd(1.0)*.6,W("crash",3
 for q in range(4): c(tock(700+100*q),A("down")+.6+q*.08,.5,.3)
 c(squeak(),W("lost",2),.35,-.5); c(glint(),A("lucky")-.05,.5)
 for i in range(26): c(coin(),W("lucky",4)-.05+rng.random()*1.,.42,rng.uniform(-.8,.8))
-c(reg(),W("lucky",4),.6); c(baa(390),W("lucky",4)+.3,.5); c(whoosh(.7,250,3200),A("loop")-.15,.8); c(riser(.75),D-.78,.7)
+c(reg(),W("lucky",4),.6); c(baa(390),W("lucky",4)+.3,.5); c(whoosh(.7,250,3200),A("loop")-.15,.8); c(riser(.75),SLAM-.78,.6)
+# the ending: slam, money, bucket robot falls apart, letters burst out
+c(boom(1.3,42),SLAM,1.); c(thud(),SLAM,.9); c(splash(),SLAM,.6); c(ding(1046,1.2),SLAM+.02,.6); c(baa(),SLAM+.16,.7,.3)
+m=W("loop",7)
+for i in range(40): c(coin(),m+rng.random()*1.1,.40,rng.uniform(-.8,.8))
+c(reg(),m,.45); c(whoosh(),A("end1")-.24,.62,-.3); c(robo(3,420),A("end1")+.05,.4,-.4)
+k=W("end1",3)+4/30; c(thud(),k+.18,.8,.3); c(tock(900),k+.25,.8,.4); c(tock(1300),k+.33,.7,.2); c(tock(700),k+.45,.6,.5); c(boing(),k+.02,.5)
+c(riser(.5),W("end2",2)-.52,.6)
+for q in range(4): c(splash(.25),A("end2")+q*.13,.25,(-1)**q*.4)
+c(boom(1.2,46),W("end2",2)-.03,.8); c(splash(),W("end2",2)-.03,.5,-.3); c(boom(1.6,42),END,1.05); c(splash(),END,.6,.3); c(glint(),END+.08,.9); c(reg(),END+.05,.55)
+for i in range(34): c(coin(),END+.1+rng.random()**1.4*1.1,.38*(1-i/60),rng.uniform(-.8,.8))
 sfx=rev(S,.7,.12)
 music=np.tanh(music/np.abs(music).max()*1.7)/1.0; sfx=np.tanh(sfx*.9)
-e=np.ones(N); k=int(.03*SR); e[-k:]=np.linspace(1,0,k)
+e=np.ones(N); k=int(.35*SR); e[-k:]=np.linspace(1,0,k)**1.5
 for n,x in(("music",music*.55),("sfx",sfx*.75)): wavfile.write(f"public/audio/v003/{n}.wav",SR,(np.clip(x*e[:,None],-1,1)*32767).astype(np.int16))
 print("score",D)

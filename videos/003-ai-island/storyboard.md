@@ -1,4 +1,4 @@
-# Storyboard (27 shots, about 2.2 s each)
+# Storyboard (30 shots, about 2.2 s each)
 | # | Starts on | Picture | Change that keeps the eye busy |
 |---|---|---|---|
 | 1 | first frame | Giant robot drops a huge coin on a tiny island | Impact at 0.23 s, man and goat fly up, five more robots rise |
@@ -27,4 +27,7 @@
 | 24 | finished? | Rain, sad letters, then sun | NO! |
 | 25 | crashed | S, I and robots slide down the graph | −97% |
 | 26 | lost two letters | A and I wave goodbye to D and J | Callback |
-| 27 | lucky | Party, then the robot rises with the coin | Last frame matches the first |
+| 27 | lucky | Party on the island, then the giant robot rises with the coin | Coins rain |
+| 28 | AI companies keep paying | The opening coin slam happens again | Same beat as the first scene, robots rise on MILLIONS |
+| 29 | not buying robots | A robot customer shakes its head at the bucket robot | It falls apart (callback) |
+| 30 | two letters | A and I burst out of the sand, robots cheer behind them | Sunglasses drop, 2 LETTERS, final chord rings out |

@@ -9,9 +9,9 @@ N = 1.25   # tempo
 # id, source, start, end (s in raw), tempo, gap after (s), speaker, caption text (None = from whisper)
 EDL = [
  ("hook1","n1",0.00,3.40,N,.07,"n","AI companies keep paying MILLIONS to this tiny island."),
- ("hook2","n1",3.79,5.02,N,.05,"n","But it doesn't make AI."),
- ("hook3","n1",5.32,6.36,N,.08,"n","It doesn't make robots."),
- ("what","n1",6.72,8.56,N,.12,"n","So what are they paying for?"),
+ ("hook2","n1",3.79,5.17,N,.02,"n","But it doesn't make AI."),
+ ("hook3","n1",5.32,6.36,N,.05,"n","It doesn't make robots."),
+ ("what","n1",6.72,8.56,N,.06,"n","So what are they paying for?"),
  ("two","n1",9.12,10.12,1.06,.14,"n","Two letters."),
  ("every","n1",10.52,13.45,N,.06,"n","On the internet, every country gets its own two letters."),
  ("jp","n1",13.70,15.05,N,.07,"n","Japan has JP."),
@@ -27,7 +27,7 @@ EDL = [
  ("notice","n1",41.43,44.30,N,.12,"n","And for years, hardly anyone noticed."),
  ("gpt","n1",44.61,46.48,N,.08,"n","Then came ChatGPT."),
  ("m80a","n1",46.77,48.62,N,.03,"n","This year, in just seven months,"),
- ("m80","n1",48.68,51.05,N,.10,"n","those two letters made 80 MILLION dollars."),
+ ("m80","n1",48.68,51.40,N,.22,"n","those two letters made 80 MILLION dollars."),
  ("per","n1",51.44,54.66,N,.13,"n","That's about $5,000 for every person on the island."),
  ("sept","n1",56.75,58.06,N,.04,"n","Then, in September,"),
  ("pres","n1",58.28,60.63,N,.07,"n","the US president gave AI a new name."),
@@ -41,8 +41,10 @@ EDL = [
  ("crash","n1",74.64,76.46,N,.08,"n","The SI rush already crashed."),
  ("down","n1",76.61,78.27,N,.16,"n","Down 97 PERCENT."),
  ("lost","n1",78.49,80.30,N,.09,"n","One country lost two letters."),
- ("lucky","n1",80.55,82.07,N,.12,"n","One tiny island got LUCKY."),
- ("loop","n1",82.40,83.40,N,.03,"n","And that's why..."),
+ ("lucky","n1",80.55,82.07,N,.14,"n","One tiny island got LUCKY."),
+ ("loop","e2",13.15,17.50,N,.16,"n","And that's why AI companies keep paying MILLIONS to this tiny island."),
+ ("end1","e2",17.89,19.24,N,.18,"n","They're not buying ROBOTS."),
+ ("end2","e2",19.70,21.44,1.1,.0,"n","They're buying two letters."),
 ]
 def load(p, a, b, tempo):
     af = f"atrim={a}:{b},asetpts=PTS-STARTPTS" + (f",rubberband=tempo={tempo}:pitchq=quality:formant=preserved" if tempo != 1 else "")
@@ -58,7 +60,7 @@ def fix(ws):  # whisper splits '$5 ,000' into two tokens
         if o and w['t'][0] in ',.' and len(w['t'])>2 and w['t'][1].isalnum() and w['t']!='.ai,': o[-1]=dict(t=o[-1]['t']+w['t'],s=o[-1]['s'],e=w['e'])
         else: o.append(w)
     return o
-raw={k:fix(json.load(open(RAW+k+".json"))) for k in ("n1",)}
+raw={k:fix(json.load(open(RAW+k+".json"))) for k in ("n1","e2")}
 for id_,src,a,b,tp,gap,spk,cap in EDL:
     x=load(RAW+src+".mp3",a,b,tp)
     x*= {"n":.13,"f":.155,"e":.12}[spk]/voiced_rms(x)
@@ -71,7 +73,8 @@ for id_,src,a,b,tp,gap,spk,cap in EDL:
     lines.append(dict(id=id_,spk=spk,s=round(t,3),e=round(t+d,3)))
     for q,(s,e) in zip(toks,tm): words.append(dict(t=q,s=round(t+s,3),e=round(t+e,3),spk=spk,line=id_))
     g=np.zeros(int(gap*SR),np.float32); parts+=[x,g]; t+=d+len(g)/SR
-tail=.0; y=np.concatenate(parts+[np.zeros(int(tail*SR),np.float32)])
+tail=1.5;  # room for the last chord to ring out
+y=np.concatenate(parts+[np.zeros(int(tail*SR),np.float32)])
 nf=int(np.ceil(len(y)/SR*FPS)); y=np.pad(y,(0,nf*SR//FPS-len(y)))
 hop=SR//FPS; e=np.sqrt((y.reshape(nf,hop)**2).mean(1)); e=np.clip(e/.2,0,1)**.7
 wavfile.write("public/audio/v003/voice_raw.wav",SR,(np.clip(y,-1,1)*32767).astype(np.int16))

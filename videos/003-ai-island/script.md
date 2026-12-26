@@ -1,12 +1,12 @@
-# Script: the island that gets paid by the AI boom (60.0 s)
+# Script: the island that gets paid by the AI boom (67.6 s)
 Timing comes from `src/v003/timeline.json`.
 
 | Seconds | Narration |
 |---|---|
 | 0.0–2.8 | AI companies keep paying MILLIONS to this tiny island. |
-| 2.8–3.8 | But it doesn't make AI. |
-| 3.9–4.7 | It doesn't make robots. |
-| 4.8–6.2 | So what are they paying for? |
+| 2.8–3.9 | But it doesn't make AI. |
+| 3.9–4.8 | It doesn't make robots. |
+| 4.8–6.3 | So what are they paying for? |
 | 6.4–7.3 | Two letters. |
 | 7.4–9.8 | On the internet, every country gets its own two letters. |
 | 9.8–10.9 | Japan has JP. |
@@ -22,24 +22,26 @@ Timing comes from `src/v003/timeline.json`.
 | 29.4–31.7 | And for years, hardly anyone noticed. |
 | 31.8–33.3 | Then came ChatGPT. |
 | 33.4–34.9 | This year, in just seven months, |
-| 34.9–36.8 | those two letters made 80 MILLION dollars. |
-| 36.9–39.5 | That's about $5,000 for every person on the island. |
-| 39.6–40.7 | Then, in September, |
-| 40.7–42.6 | the US president gave AI a new name. |
-| 42.7–44.6 | Super intelligence. SI. |
-| 44.7–46.1 | And guess who owns SI? |
-| 46.2–47.0 | SLOVENIA. |
-| 47.1–48.1 | Everyone ran there. |
-| 48.1–51.0 | Its names jumped from 200,000 to almost 500,000. |
-| 51.2–52.6 | So is the island finished? |
-| 52.8–53.2 | No. |
-| 53.3–54.7 | The SI rush already crashed. |
-| 54.8–56.1 | Down 97 PERCENT. |
-| 56.3–57.8 | One country lost two letters. |
-| 57.8–59.1 | One tiny island got LUCKY. |
-| 59.2–60.0 | And that's why... |
+| 34.9–37.1 | those two letters made 80 MILLION dollars. |
+| 37.3–39.9 | That's about $5,000 for every person on the island. |
+| 40.0–41.1 | Then, in September, |
+| 41.1–43.0 | the US president gave AI a new name. |
+| 43.1–45.0 | Super intelligence. SI. |
+| 45.1–46.5 | And guess who owns SI? |
+| 46.6–47.4 | SLOVENIA. |
+| 47.5–48.5 | Everyone ran there. |
+| 48.5–51.4 | Its names jumped from 200,000 to almost 500,000. |
+| 51.6–53.0 | So is the island finished? |
+| 53.2–53.6 | No. |
+| 53.7–55.1 | The SI rush already crashed. |
+| 55.2–56.5 | Down 97 PERCENT. |
+| 56.7–58.1 | One country lost two letters. |
+| 58.2–59.5 | One tiny island got LUCKY. |
+| 59.6–63.1 | And that's why AI companies keep paying MILLIONS to this tiny island. |
+| 63.2–64.3 | They're not buying ROBOTS. |
+| 64.5–66.1 | They're buying two letters. |
 
-The last line runs into the first: "And that's why... AI companies keep paying millions to this tiny island."
+After the last word the music chord rings out for about 1.5 seconds.
 
 ## Story shape
-0–4.7 s giant robot pays a man on a tiny island, who makes no AI and no robots · 4.7–7.3 for what? · 7.3–16.8 two letters, and how they earn money · 16.8–24.5 they first belonged to a place in Africa · 24.5–31.7 no home, then Anguilla, then nothing for years · 31.7–39.5 ChatGPT and $80 million · 39.5–51 the US president's new name sends everyone to Slovenia · 51–56 is the island finished? no · 56–60 lucky, then straight back into the first line
+0–4.7 s giant robot pays a man on a tiny island, who makes no AI and no robots · 4.7–7.3 for what? · 7.3–16.8 two letters, and how they earn money · 16.8–24.5 they first belonged to a place in Africa · 24.5–31.7 no home, then Anguilla, then nothing for years · 31.7–39.9 ChatGPT and $80 million · 39.9–51.5 the US president's new name sends everyone to Slovenia · 51.5–56.6 is the island finished? no · 56.6–59.5 lucky · 59.5–67.6 the opening scene returns, now with the answer: they are buying two letters
