@@ -7,3 +7,5 @@
 - Log every claim in `videos/*/sources.md` and every asset in `videos/*/credits.md`. Never commit secrets.
 - 3D character Shorts: reuse `src/kit3d` (characters, props, camera, lights) and follow `src/v002`. Shots, captions, lip movement and sound all read `timeline.json`. Render with `--gl=swangle`. The camera kit lifts the subject above the YouTube UI, so check framing with `node tools/sheet.mjs <CompositionId> out.jpg 0.36 7 <frame,frame,...>`.
 - Thumbnails: export kit3d models with `tools/export-glb.mjs`, path-trace in Cycles (`blender/costco_thumb.py`, using the `bpy` wheel because it has the denoiser), then add type in a Remotion still. YouTube recommends 2160×3840 for Shorts.
+- Story Shorts with strong pacing: `src/v003` is the newest example (a new shot about every 2 s, last frame matches the first). `src/kit3d/island.tsx` adds sky, sea, robots, living letters, goat and a globe with real coastlines.
+- Changed only some shots? Bundle once, render those ranges with `--frames=a-b --muted`, and splice them into the full render instead of rendering everything again.
