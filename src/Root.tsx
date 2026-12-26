@@ -5,6 +5,7 @@ import { HookTest } from "./scenes/HookTest";
 import { Costco } from "./v002/Video";
 import { TOTAL as TOTAL2 } from "./v002/time";
 import { Cover2 } from "./v002/Cover";
+import { ThumbModels } from "./v002/ThumbModels";
 import { Test } from "./v002/Test";
 import { DeBeers, TOTAL } from "./v001/Video";
 
@@ -14,7 +15,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="V001-DeBeers" component={DeBeers} durationInFrames={TOTAL} fps={30} width={1080} height={1920} defaultProps={{ captions: true }} />
       <Still id="V001-Cover" component={Cover} width={1080} height={1920} />
       <Composition id="V002-Costco" component={Costco} durationInFrames={TOTAL2} fps={30} width={1080} height={1920} defaultProps={{ captions: true, audio: true }} />
-      <Still id="V002-Cover" component={Cover2} width={1080} height={1920} />
+      <Still id="V002-Cover" component={Cover2} width={1080} height={1920} defaultProps={{ plate: "renders/v002_thumb_plate.png" }} />
+      <Still id="V002-ThumbModels" component={ThumbModels} width={64} height={64} defaultProps={{ url: "" }} />
       <Composition id="KitTest" component={Test} durationInFrames={90} fps={30} width={1080} height={1920} />
       <Composition id="DiamondTest" component={DiamondTest} durationInFrames={90} fps={30} width={1080} height={1920} />
       <Composition id="HookTest" component={HookTest} durationInFrames={135} fps={30} width={1080} height={1920} />

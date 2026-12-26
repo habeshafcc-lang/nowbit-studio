@@ -1,5 +1,5 @@
 # 002 — Why Costco Refuses to Raise the Price of Its $1.50 Hot Dog
-67.4 s Short, 1080×1920, 30 fps. Compositions: `V002-Costco` (video), `V002-Cover` (cover still).
+67.4 s Short, 1080×1920, 30 fps. Compositions: `V002-Costco` (video), `V002-Cover` (thumbnail; rebuild steps in `publish.md`).
 
 - `script.md` final narration · `storyboard.md` shot list · `sources.md` every claim · `credits.md` assets · `publish.md` title, description, tags
 
