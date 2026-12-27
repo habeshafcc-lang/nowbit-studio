@@ -1,21 +1,34 @@
-# YouTube package: the island that gets paid by the AI boom
+# Publishing package: the tiny island paid by AI
 
-## Copy into YouTube Studio
+Upload `v003_island_final_v2.mp4` (67.6 s) with `v003_thumbnail_night.jpg`.
 
-**Title**
+## 1. Recommended title
 ```
-Why AI Companies Pay This Tiny Island Millions
+AI Companies Keep Paying This Tiny Island Millions
 ```
+**Why this one:** it states a strange fact in plain words, and the thumbnail asks the question: "WHY HIM?". It matches the first line of the video and does not give away the answer.
 
-**Description**
+## 2. Alternative titles
+1. Why AI Companies Pay This Tiny Island Millions
+2. This Tiny Island Makes No AI. AI Pays It Millions
+3. How a Tiny Island Made $80 Million From AI
+4. This Tiny Island Accidentally Won the AI Boom
+5. Two Letters Made This Island $80 Million
+6. They Gave This Island 2 Letters. Then AI Arrived
+7. The Luckiest Island in the AI Boom
+8. AI's Strangest Winner Is a Tiny Island
+9. $80 Million in 7 Months. No Robots. No AI
+
+## 3. Thumbnail
+`v003_thumbnail_night.jpg` (2160x3840). Text: "WHY HIM?", with "$80M" on the coin.
+
+## 4. YouTube description
 ```
-Anguilla is a tiny Caribbean island. It doesn't build AI. But in the first seven months of 2026, the AI boom brought its government about $80 million.
+This tiny Caribbean island doesn't build AI. It doesn't build robots. But in the first seven months of 2026, the AI boom brought its government about $80 million.
 
-The reason is two letters, and they first belonged to a different country.
+So what are AI companies really paying for? The answer is so small, you have probably seen it today without noticing.
 
-If you owned those two letters, would you keep them or sell them?
-
-NowBit: the business behind everything.
+NowBit tells the business stories hiding behind everyday things. The business behind everything.
 
 Sources
 $80 million in seven months: https://jamaica-gleaner.com/article/business/20261009/anguillas-ai-domain-registration-earns-us80m-year-date-more-all-taxes
@@ -25,39 +38,51 @@ Slovenia's rush and slowdown: https://domaingang.com/domain-news/slovenias-si-do
 
 $5,000 per person is our own calculation. The money goes to the government. "Down 97%" compares new .si names per day on 5 October and 22 November 2026.
 
-#AI #Business #Anguilla #BusinessStory
+#AI #Business #Money #Anguilla #NowBit
 ```
 
-**Tags**
+## 5. YouTube tags
 ```
-anguilla, ai domain, dot ai domain, anguilla ai domain, ai companies, ai boom, artificial intelligence, super intelligence, si domain, slovenia, djibouti, domain names, how countries make money, tiny island, business story, business explained, economics explained, money, chatgpt, animated business story
-```
-
-**Hashtags** (already at the end of the description)
-```
-#AI #Business #Anguilla #BusinessStory
+business, money, business story, how companies make money, how countries make money, ai companies, ai boom, artificial intelligence, chatgpt, anguilla, tiny island, caribbean island, ai domain, dot ai domain, domain names, internet business, slovenia si domain, super intelligence, business explained, economics explained, animated business story, 3d animation, business shorts, nowbit, nowbit news
 ```
 
-**Pinned comment**
+## 6. Hashtags
+Already at the end of the description.
 ```
-Your country gets offered $1 billion for its two letters. Sell or keep? Tell me your country's letters 👇
+#AI #Business #Money #Anguilla #NowBit
 ```
 
-**Thumbnail:** `v003_thumbnail.jpg` (2160×3840)
+## 7. Pinned comment
+```
+Imagine someone offers your country $1 billion for its two internet letters. Do you sell, or keep them and wait? Tell me your country's letters and your answer 👇
+```
 
-**Settings:** Category Education. Made for kids: No. If Studio asks about AI, say yes: the narrator is an AI clone of Hilina's voice.
+## 8. Facebook Reels
+**First line** (already at the top of the caption)
+```
+This island makes no AI. AI companies still pay it millions.
+```
+**Full caption**
+```
+This island makes no AI. AI companies still pay it millions. 🏝️
 
-## Title options
-1. **Why AI Companies Pay This Tiny Island Millions** (chosen)
-2. This Tiny Island Accidentally Won the AI Boom
-3. The Two Letters Worth $80 Million
-4. A Country Lost These 2 Letters. This Island Got Rich
-5. This Island Makes No AI. AI Pays It Millions
+In the first seven months of 2026, the AI boom brought tiny Anguilla about $80 million. No robots. No big tech offices. Just something small it was given back in 1985, when nobody knew what it would be worth.
 
-**Why number 1:** anyone understands it, it asks the same question as the first frame, and it does not give away the answer.
+If you were in charge of the island, what would you do with the money: spend it now, or save it in case the boom ends?
 
-## Thumbnail and first frame
-- Both show the same scene: a giant robot hands a huge gold coin to a surprised man on a tiny island.
-- The thumbnail says "WHY HIM?" with "$80M" on the coin. The video opens with "WHY PAY HIM?".
-- Upload it in YouTube Studio on a computer. Help page: https://support.google.com/youtube/answer/72431
-- Rebuild: `node tools/export-glb.mjs V003-ThumbModels out/island.glb`, then `python blender/island_thumb.py out/island.glb public/renders/v003_thumb_plate.png 100 24`, then `npx remotion still V003-Cover out/v003_thumbnail.png --scale=2`.
+NowBit: the business behind everything.
+
+#AI #Business #Money #Anguilla #NowBit
+```
+**Discussion question** (post it as the first comment too)
+```
+Was this luck, or good business? Tell me why 👇
+```
+
+## Before you publish
+- Category: Education. Made for kids: No.
+- If YouTube or Facebook asks about AI, say yes: the narrator is an AI clone of Hilina's voice.
+- $80 million is the government's income, not money paid to each person.
+
+## Rebuild the thumbnail
+`node tools/export-glb.mjs V003-ThumbNight out/night.glb`, then `python blender/island_thumb_night.py out/night.glb public/renders/v003_night_plate.png 100 24`, then `npx remotion still V003-CoverNight out/v003_thumbnail_night.png --scale=2 --gl=swangle`. The earlier daytime thumbnail is `V003-ThumbModels` + `blender/island_thumb.py` + `V003-Cover`.
