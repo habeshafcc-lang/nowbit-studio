@@ -6,6 +6,9 @@ Zero-budget pipeline: Remotion (composition, typography, motion graphics, render
 
 ## Layout
 - `src/components/` reusable building blocks (typography, charts, 3D helpers)
+- `src/kit3d/` toy-style 3D characters, props, lights and camera (used by `src/v002`)
+- `src/v002/` Costco Short; `audio/v002/` its narration cut, score and mix
+- `tools/` contact sheets and font conversion
 - `src/scenes/` scene components per video
 - `blender/` procedural Blender scripts (e.g. `diamond.py`, `render_dispersion.sh`)
 - `public/hdri/` CC0 HDRIs from Poly Haven

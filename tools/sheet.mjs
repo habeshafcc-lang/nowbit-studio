@@ -1,0 +1,7 @@
+// Contact sheet: node tools/sheet.mjs <compId> <out.jpg> <scale> <cols> <frame,frame,...>
+import { bundle } from "@remotion/bundler"; import { openBrowser, renderStill, selectComposition } from "@remotion/renderer"; import { execFileSync } from "node:child_process"; import fs from "node:fs";
+const [, , id, out, scale, cols, list] = process.argv; const exe = process.env.REMOTION_CHROME ?? null; const frames = list.split(",").map(Number);
+const serveUrl = await bundle({ entryPoint: "src/index.ts", rspack: true }); const opt = { chromiumOptions: { gl: "swangle" }, browserExecutable: exe, logLevel: "error" };
+const inputProps = { audio: false }; const dir = fs.mkdtempSync("/tmp/sheet-"); let k = 0;
+await Promise.all([0, 1, 2].map(async () => { const b = await openBrowser("chrome", opt); const composition = await selectComposition({ serveUrl, id, inputProps, puppeteerInstance: b, ...opt }); while (k < frames.length) { const i = k++; await renderStill({ serveUrl, composition, inputProps, frame: frames[i], output: `${dir}/${String(i).padStart(3, "0")}.jpeg`, imageFormat: "jpeg", jpegQuality: 88, scale: Number(scale), puppeteerInstance: b, ...opt }); } await b.close({ silent: true }); }));
+execFileSync("ffmpeg", ["-v", "error", "-y", "-i", `${dir}/%03d.jpeg`, "-vf", `tile=${cols}x${Math.ceil(frames.length / cols)}:padding=6`, "-frames:v", "1", "-q:v", "3", out]); fs.rmSync(dir, { recursive: true }); process.exit(0);
