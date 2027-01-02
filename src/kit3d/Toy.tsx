@@ -7,8 +7,8 @@ export type Face = {
   open?: number; smile?: number; mouthW?: number; teeth?: boolean;
   brow?: number; browAng?: number; browAsym?: number; lid?: number; squint?: number; pupil?: [number, number]; pupilS?: number; eyeS?: number;
 };
-export type Pose = Face & { yaw?: number; pitch?: number; roll?: number; lean?: number; leanX?: number; squash?: number; turn?: number; handL?: V3; handR?: V3; hop?: number; sit?: boolean; shiver?: number };
-export type Look = { skin: string; hair: "silver" | "quiff" | "bun" | "curly" | "bob" | "buzz" | "cap" | "beanie"; hairC: string; top: string; pants?: string; shirt?: string; tie?: string; suit?: boolean; glasses?: string | null; stache?: string | null; tag?: string; slim?: number; h?: number; blush?: boolean; hood?: boolean };
+export type Pose = Face & { yaw?: number; pitch?: number; roll?: number; lean?: number; leanX?: number; squash?: number; turn?: number; handL?: V3; handR?: V3; hop?: number; sit?: boolean; shiver?: number; /** walk cycle phase in radians */ walk?: number; /** 0..1 amount of falling tears */ tears?: number };
+export type Look = { skin: string; hair: "silver" | "quiff" | "bun" | "curly" | "bob" | "buzz" | "cap" | "beanie" | "pig"; hairC: string; top: string; pants?: string; shirt?: string; tie?: string; suit?: boolean; glasses?: string | null; stache?: string | null; tag?: string; slim?: number; h?: number; blush?: boolean; hood?: boolean; /** head size multiplier */ headS?: number; beard?: string; /** snow on shoulders and head, 0..1 */ snow?: number };
 
 const HR = 0.62, HS: V3 = [1, 1.06, 0.94];
 const headZ = (x: number, y: number, off = 0) => Math.sqrt(Math.max(0.02, 1 - (x / (HR * HS[0])) ** 2 - (y / (HR * HS[1])) ** 2)) * HR * HS[2] + off;
@@ -58,6 +58,7 @@ const Hair: React.FC<{ k: Look["hair"]; c: string }> = ({ k, c }) => {
   if (k === "bun") return <>{cap(1.5, -0.55, 1.09)}{b(0, 0.82, -0.18, 0.25, 1)}{[-1, 1].map((s, i) => b(s * 0.55, -0.02, 0.04, [0.12, 0.34, 0.17], 2 + i))}{b(-0.2, 0.5, 0.36, [0.3, 0.16, 0.16], 6, [0.3, 0, 0.4])}{b(0.22, 0.5, 0.35, [0.28, 0.16, 0.16], 7, [0.3, 0, -0.45])}</>;
   if (k === "bob") return <>{cap(1.6, -0.5, 1.1)}{[-1, 1].map((s, i) => b(s * 0.54, -0.16, -0.04, [0.18, 0.46, 0.3], i))}{b(0, 0.52, 0.34, [0.46, 0.17, 0.2], 6, [0.3, 0, 0])}{b(0, -0.1, -0.4, [0.55, 0.5, 0.3], 8)}</>;
   if (k === "curly") return <>{cap(1.5, -0.55, 1.05)}{Array.from({ length: 26 }).map((_, i) => { const a = (i % 13) / 13 * Math.PI * 1.5 + Math.PI * 0.75 + Math.PI, r = i < 13 ? 0.6 : 0.42, y = i < 13 ? 0.24 + (i % 3) * 0.08 : 0.55 + (i % 2) * 0.08; return b(Math.sin(a) * r, y, Math.cos(a) * r * 0.9 - 0.06, 0.2, i); })}{b(-0.22, 0.56, 0.32, 0.17, 40)}{b(0.02, 0.6, 0.36, 0.18, 41)}{b(0.25, 0.56, 0.32, 0.17, 42)}</>;
+  if (k === "pig") return <>{cap(1.5, -0.55, 1.08)}{[-1, 1].map((s, i) => <React.Fragment key={i}>{b(s * 0.66, 0.3, -0.1, 0.13, 1)}{b(s * 0.84, 0.22, -0.1, [0.2, 0.26, 0.2], 2, [0, 0, s * 0.5])}<Ball m={mat("#ffd45e", { r: 0.5 })} position={[s * 0.68, 0.32, -0.02]} scale={0.085} /></React.Fragment>)}{b(-0.2, 0.52, 0.34, [0.3, 0.15, 0.16], 6, [0.3, 0, 0.35])}{b(0.22, 0.52, 0.34, [0.28, 0.15, 0.16], 7, [0.3, 0, -0.4])}</>;
   if (k === "buzz") return <>{cap(1.35, -0.55, 1.03)}</>;
   if (k === "cap") return <>{cap(1.3, -0.35, 1.1, 0.06)}<M g={cyl(0.36, 0.36, 0.05)} m={m} position={[0, 0.36, 0.56]} rotation={[0.18, 0, 0]} scale={[1.1, 1, 0.9]} /></>;
   return <>{cap(1.42, -0.3, 1.11, 0.06)}<Ball m={mat(P.white, { r: 0.9 })} position={[0, 0.78, -0.05]} scale={0.14} /><M g={geo("beanieband", () => new THREE.TorusGeometry(0.6, 0.08, 14, 40))} m={mat(P.white, { r: 0.9 })} position={[0, 0.27, 0]} rotation={[Math.PI / 2 - 0.3, 0, 0]} scale={[1.04, 1, 1]} /></>;
@@ -85,18 +86,19 @@ export const Toy: React.FC<{ look: Look; pose?: Pose; p?: V3; s?: number; f?: nu
   return (
     <group position={[p[0] + shv, p[1], p[2]]} scale={s * (L.h ?? 1)} rotation={[0, q.turn ?? 0, 0]}>
       {contact ? <Contact s={1.9} /> : null}
-      {q.sit ? null : [-1, 1].map((sd) => <group key={sd}><M g={capsule(0.15, 0.24)} m={mat(L.pants ?? "#1c2747", { r: 0.8 })} position={[sd * 0.19, 0.32, 0]} /><RBox s={[0.27, 0.17, 0.42]} rad={0.08} m={mat("#141826", { r: 0.35 })} position={[sd * 0.2, 0.085, 0.07]} /></group>)}
-      <group position={[0, bodyY + (q.hop ?? 0), 0]} rotation={[q.leanX ?? 0, 0, q.lean ?? 0]} scale={[1 - sq * 0.5, 1 + sq, 1 - sq * 0.5]}>
+      {q.sit ? null : [-1, 1].map((sd) => <group key={sd} position={q.walk === undefined ? [0, 0, 0] : [0, Math.max(0, Math.cos(q.walk + (sd > 0 ? Math.PI : 0))) * 0.13, Math.sin(q.walk + (sd > 0 ? Math.PI : 0)) * 0.26]} rotation={q.walk === undefined ? [0, 0, 0] : [-Math.sin(q.walk + (sd > 0 ? Math.PI : 0)) * 0.25, 0, 0]}><M g={capsule(0.15, 0.24)} m={mat(L.pants ?? "#1c2747", { r: 0.8 })} position={[sd * 0.19, 0.32, 0]} /><RBox s={[0.27, 0.17, 0.42]} rad={0.08} m={mat("#141826", { r: 0.35 })} position={[sd * 0.2, 0.085, 0.07]} /></group>)}
+      <group position={[0, bodyY + (q.hop ?? 0) + (q.walk === undefined ? 0 : Math.abs(Math.sin(q.walk)) * 0.05), 0]} rotation={[q.leanX ?? 0, 0, q.lean ?? 0]} scale={[1 - sq * 0.5, 1 + sq, 1 - sq * 0.5]}>
         <M g={torso} m={top} scale={[L.slim ?? 1, 1, 0.82 * (L.slim ?? 1)]} />
         {L.suit ? <><mesh geometry={geo("shirtv", () => { const g = new THREE.PlaneGeometry(1, 1, 8, 12); const a = g.attributes.position; for (let i = 0; i < a.count; i++) { const v = a.getY(i) + 0.5, u = a.getX(i) * 2; const wd = v * 0.17 + 0.012, y = 0.24 + v * 0.62, x = u * wd; const pr: [number, number][] = [[0.22, 0.45], [0.5, 0.43], [0.74, 0.37], [0.9, 0.24]]; let R = 0.24; for (let j = 0; j < 3; j++) if (y >= pr[j][0] && y <= pr[j + 1][0]) R = mix(pr[j][1], pr[j + 1][1], (y - pr[j][0]) / (pr[j + 1][0] - pr[j][0])); a.setXYZ(i, x, y, Math.sqrt(Math.max(0, R * R - x * x)) * 0.82 + 0.02); } g.computeVertexNormals(); return g; })} material={mat(L.shirt ?? P.white, { r: 0.7 })} scale={[1, 1, L.slim ?? 1]} /></> : null}
         {L.tie ? <group position={[0, 0.8, 0.27 * (L.slim ?? 1)]} rotation={[-0.2, 0, 0]}><RBox s={[0.13, 0.1, 0.09]} rad={0.035} m={mat(L.tie, { r: 0.45 })} /><RBox s={[0.13, 0.46, 0.05]} rad={0.024} m={mat(L.tie, { r: 0.45 })} position={[0, -0.27, 0.045]} rotation={[0.05, 0, 0]} /></group> : null}
         {L.hood ? <M g={geo("hood", () => new THREE.TorusGeometry(0.27, 0.1, 14, 32))} m={top} position={[0, 0.86, -0.02]} rotation={[Math.PI / 2 - 0.15, 0, 0]} /> : null}
         {L.tag ? <group position={[0.2, 0.55, 0.36]} rotation={[-0.05, 0.42, 0]}><RBox s={[0.22, 0.13, 0.025]} rad={0.02} m={mat(P.white, { r: 0.4 })} /><RBox s={[0.22, 0.045, 0.027]} rad={0.012} m={mat(P.blue, { r: 0.4 })} position={[0, 0.043, 0.002]} /></group> : null}
+        {L.snow ? [-1, 1].map((sd) => <Ball key={sd} m={mat("#f4f9ff", { r: 0.95 })} position={[sd * 0.36 * (L.slim ?? 1), 0.79, 0]} scale={[0.17, 0.07 * L.snow!, 0.15]} rotation={[0, 0, sd * -0.5]} />) : null}
         <group position={[0, shoulder, 0]}>
           <Arm side={-1} to={q.handR ?? [-0.56, -0.62, 0.1]} m={top} skin={L.skin} w={w * 0.9} />
           <Arm side={1} to={q.handL ?? [0.56, -0.62, 0.1]} m={top} skin={L.skin} w={w * 0.9} />
         </group>
-        <group position={[0, chinY, 0.02]} rotation={[q.pitch ?? 0, q.yaw ?? 0, q.roll ?? 0]} scale={[1 + sq * 0.3, 1 - sq * 0.3, 1]}>
+        <group position={[0, chinY, 0.02]} rotation={[q.pitch ?? 0, q.yaw ?? 0, q.roll ?? 0]} scale={[(1 + sq * 0.3) * (L.headS ?? 1), (1 - sq * 0.3) * (L.headS ?? 1), L.headS ?? 1]}>
           <Ball m={skin} scale={[HR * HS[0], HR * HS[1], HR * HS[2]]} />
           {[-1, 1].map((sd) => <group key={sd}><Ball m={skin} position={[sd * 0.61, -0.03, -0.02]} scale={[0.09, 0.14, 0.1]} />{L.blush !== false ? <Ball m={mat("#ff7f6e", { r: 0.8, o: 0.35 })} sh={false} position={[sd * 0.37, -0.13, headZ(0.37, -0.13, -0.045)]} scale={[0.11, 0.075, 0.05]} rotation={[0, sd * 0.6, 0]} /> : null}
             <Eye p={[sd * 0.215, 0.1, headZ(0.215, 0.1, -0.05)]} s={eS} lid={lid} squint={q.squint ?? 0} pupil={[(q.pupil?.[0] ?? 0), q.pupil?.[1] ?? 0]} pupilS={q.pupilS ?? 1} skin={L.skin} rot={[0, sd * 0.16, 0]} /></group>)}
@@ -105,6 +107,9 @@ export const Toy: React.FC<{ look: Look; pose?: Pose; p?: V3; s?: number; f?: nu
           <Mouth y={-0.27} open={q.open ?? 0} smile={q.smile ?? 0.3} w={q.mouthW ?? 0.32} teeth={q.teeth ?? true} />
           {L.stache ? [-1, 1].map((sd) => <group key={sd} position={[sd * 0.105, -0.17 + (q.open ?? 0) * 0.02, headZ(0.1, -0.17, 0.035)]} rotation={[0, sd * 0.25, sd * -0.32]}><Ball m={mat(L.stache!, { r: 0.65 })} scale={[0.16, 0.075, 0.07]} /></group>) : null}
           {L.glasses ? <group position={[0, 0.1, 0.02]}>{[-1, 1].map((sd) => <M key={sd} g={geo("glass", () => new THREE.TorusGeometry(0.195, 0.022, 12, 36))} m={mat(L.glasses!, { r: 0.25 })} position={[sd * 0.215, 0, headZ(0.215, 0.1, 0.085)]} rotation={[0, sd * 0.16, 0]} />)}<RBox s={[0.08, 0.03, 0.03]} m={mat(L.glasses!, { r: 0.25 })} position={[0, 0.02, 0.64]} />{[-1, 1].map((sd) => <RBox key={sd} s={[0.03, 0.03, 0.5]} m={mat(L.glasses!, { r: 0.25 })} position={[sd * 0.52, 0.02, 0.3]} rotation={[0, sd * -0.4, 0]} />)}</group> : null}
+          {L.beard ? <><M g={geo("beard", () => new THREE.SphereGeometry(HR, 36, 20, 0, Math.PI * 2, Math.PI * 0.6, Math.PI * 0.4))} m={mat(L.beard, { r: 0.8 })} scale={[1.06, 1.14, 1.0]} position={[0, 0.0, -0.03]} />{[-1, 1].map((sd) => <Ball key={sd} m={mat(L.beard!, { r: 0.8 })} position={[sd * 0.5, -0.2, 0.06]} scale={[0.13, 0.26, 0.2]} />)}</> : null}
+          {L.snow ? [[-0.2, 0.66, 0.05, 0.16], [0.14, 0.69, 0.0, 0.19], [0.36, 0.58, -0.05, 0.13], [-0.4, 0.55, -0.1, 0.12]].map(([x, y, z, k], i) => <Ball key={i} m={mat("#f4f9ff", { r: 0.95 })} position={[x, y, z]} scale={[k * 1.2, k * 0.5 * L.snow!, k]} />) : null}
+          {(q.tears ?? 0) > 0 ? [-1, 1].map((sd) => [0, 1].map((n) => { const t = ((f / 22 + n * 0.5 + (sd > 0 ? 0.27 : 0)) % 1), x = sd * (0.25 + t * 0.09), y = -0.02 - t * 0.42; return <Ball key={`${sd}${n}`} m={mat("#9fe0ff", { r: 0.08, e: "#3aa8ff", ei: 0.35 })} sh={false} position={[x, y, headZ(x, y, 0.03)]} scale={[0.05 * q.tears!, 0.075 * q.tears! * Math.min(1, t * 5 + 0.3), 0.04 * q.tears!]} />; })) : null}
           <Hair k={L.hair} c={L.hairC} />
         </group>
         {children}
