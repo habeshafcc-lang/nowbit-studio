@@ -10,3 +10,5 @@
 - Story Shorts with strong pacing: `src/v003` is the newest example (a new shot about every 2 s, v2 ending replays the first scene with its answer). `src/kit3d/island.tsx` adds sky, sea, robots, living letters, goat and a globe with real coastlines.
 - Changed only some shots? Bundle once, render those ranges with `--frames=a-b --muted`, and splice them into the full render instead of rendering everything again.
 - Narration cuts: check the sound level around every cut in `build_narration.py`. Whisper can miss a last word ("dollars"), so its end times are not safe edit points. End every video on a finished sentence plus about 1.5 s for the music to ring out.
+- Fiction Shorts (NowBit Stories): `src/v004` is the newest example. One function of story time drives a whole scene, so it can be played backwards, on a TV inside another scene, or forwards. Label fiction on screen and in the description.
+- Faster full renders: bundle once, then run 4 `remotion render` processes on separate `--frames` ranges with `--muted` and join them with FFmpeg concat (about 10 min instead of 35).
