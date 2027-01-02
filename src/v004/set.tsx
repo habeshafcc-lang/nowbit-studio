@@ -70,7 +70,7 @@ const Pine: React.FC<{ p: V3; s?: number }> = ({ p, s = 1 }) => <group position=
 export const DOOR: V3 = [1.3, 0, -2.6];
 const BEDP: V3 = [-1.35, 0, -1.25], HEATP: V3 = [-1.75, 0, 1.15], TABP: V3 = [1.75, 0, 1.0];
 export const candleH = (T: number) => mix(1.15, 0.22, cl(T / 17));
-export const Room: React.FC<{ T: number; f: number; warm: number; door?: number; heater?: V3 | null; table?: V3 | null; bed?: V3 | null; tags?: boolean; day?: boolean; mini?: boolean; children?: React.ReactNode }> = ({ T, f, warm, door = 1, heater, table, bed, tags = true, day = false, mini, children }) => {
+export const Room: React.FC<{ T: number; f: number; warm: number; door?: number; heater?: V3 | null; table?: V3 | null; bed?: V3 | null; tags?: boolean; day?: boolean; children?: React.ReactNode }> = ({ T, f, warm, door = 1, heater, table, bed, tags = true, day = false, children }) => {
   const w = cl(warm); const wall = mat(day ? "#9fb0c4" : "#c98f6a", { r: 0.95 }), low = mat(day ? "#64748c" : "#7d4a33", { r: 0.8 });
   const B = ({ x0, x1, y0, y1 }: { x0: number; x1: number; y0: number; y1: number }) => <mesh geometry={geo("unitbox", () => new THREE.BoxGeometry(1, 1, 1))} material={y1 <= 1.25 ? low : wall} position={[(x0 + x1) / 2, (y0 + y1) / 2, -2.75]} scale={[x1 - x0, y1 - y0, 0.3]} receiveShadow castShadow />;
   const dx0 = 0.35, dx1 = 2.3, dh = 4.35, wx0 = -2.1, wx1 = -0.2, wy0 = 2.35, wy1 = 4.45;
@@ -96,7 +96,7 @@ export const Room: React.FC<{ T: number; f: number; warm: number; door?: number;
     {heater ? <group position={heater} rotation={[0, 0.35, 0]}><Heater on={cl((w - 0.2) * 3)} tag={tags} /><Contact s={2.4} /></group> : null}
     {table ? <group position={table}><Table on={cl((w - 0.5) * 4)} tag={tags} /><Contact s={2.6} /></group> : null}
     {bed ? <group position={bed}><Bed tag={tags} /><Contact s={[2.6, 3.4]} /></group> : null}
-    {mini ? null : null}{children}
+    {children}
   </>);
 };
 
@@ -106,7 +106,7 @@ const GP: V3 = [-0.55, 0, 1.0], MP: V3 = [-1.35, 0, 0.1];
 const Q = { heater: [4, 5.7], table: [7, 8.5], bed: [10, 11.8] } as const;
 const path = (from: V3, to: V3, t: number): V3 => { const c: V3 = [1.25, 0, -1.9]; const u = cl(t); if (u < 0.4) { const k = u / 0.4; return [mix(from[0], c[0], k), 0, mix(from[2], c[2], k)]; } const k = (u - 0.4) / 0.6, e = k * (2 - k); return [mix(c[0], to[0], e), 0, mix(c[2], to[2], e)]; };
 /** Everything that happens, as a pure function of real time. Play T backwards and you get the "crime". */
-export const Night: React.FC<{ T: number; f: number; mini?: boolean }> = ({ T, f, mini }) => {
+export const Night: React.FC<{ T: number; f: number; /** leave people out, for close-ups on the window */ empty?: boolean }> = ({ T, f, empty }) => {
   const at = (k: keyof typeof Q, to: V3): V3 | null => (T < Q[k][0] ? null : path([1.35, 0, -5.4], to, (T - Q[k][0]) / (Q[k][1] - Q[k][0])));
   const heater = at("heater", HEATP), table = at("table", TABP), bed = at("bed", BEDP);
   const warm = 0.12 * cl((T - 2) / 0.6) + 0.34 * cl((T - 5.6) / 0.5) + 0.27 * cl((T - 8.4) / 0.5) + 0.27 * cl((T - 11.7) / 0.5);
@@ -123,10 +123,11 @@ export const Night: React.FC<{ T: number; f: number; mini?: boolean }> = ({ T, f
   const late = T > 4; const cheer = late ? Math.abs(Math.sin(T * 5)) * 0.12 : 0;
   const gPose: Pose = { turn: hug ? 0.5 : late ? (T < 6.4 ? -2.0 : T > 9.6 ? 2.0 : 1.9) : 1.0, yaw: late ? -0.2 : -0.35, smile: mix(-1, 1, happy), open: happy > 0.5 ? 0.5 : 0.55 * cry, mouthW: 0.36, browAng: mix(-0.95, 0, happy), brow: mix(0.5, 0.7, happy), tears: cry, lid: happy > 0.5 ? 0.1 : 0.2, eyeS: 1.22, pupil: late ? [0.4, -0.1] : [0.5, -0.45], pitch: late ? -0.15 : -0.25, hop: jump + cheer,
     handL: [mix(mix(0.5, 0.3, reachG), 0.26, hugB), mix(mix(-0.5, 0.12, reachG), -0.2, hugB), mix(mix(0.2, 0.95, reachG), 0.55, hugB)], handR: [mix(mix(-0.5, -0.3, reachG), -0.26, hugB), mix(mix(-0.5, 0.12, reachG), -0.2, hugB), mix(mix(0.2, 0.95, reachG), 0.55, hugB)] };
-  return (<Room T={T} f={f} warm={warm} door={1} heater={heater} table={table} bed={bed} mini={mini}>
+  return (<Room T={T} f={f} warm={warm} door={1} heater={heater} table={table} bed={bed}>
+    {empty ? null : <>
     <Toy look={MOM} f={f} seed={3} p={hug ? [1.25, 0, 0.75] : T > 9.6 ? [-2.15, 0, 1.5] : T > 6.4 ? [-1.55, 0, 0.3] : late ? [1.95, 0, 0.2] : MP} s={MO} pose={{ turn: hug ? -0.5 : late ? (T < 6.4 ? -1.7 : 1.6) : 0.6, yaw: 0.1, smile: mix(-0.7, 0.9, happy), browAng: mix(-0.8, -0.2, happy), brow: 0.5, tears: cry * 0.8, eyeS: 1.15, pupil: [0.4, 0], handL: happy > 0.5 ? [0.14, 0.05, 0.5] : [0.16, 0.42, 0.52], handR: happy > 0.5 ? [-0.14, 0.05, 0.5] : [-0.16, 0.42, 0.52] }} />
     <Toy look={GIRL} f={f} seed={1} p={hug ? [-0.5, 0, 1.05] : T > 9.6 ? [-1.35, 0, 2.3] : T > 6.4 ? [-0.75, 0, 1.4] : late ? [1.3, 0, 1.3] : GP} s={GS} pose={gPose}>{bearMan ? null : <Bear p={[0, 0.3, 0.52]} s={0.62} tag />}</Toy>
-    <Toy look={MAN} f={f} seed={2} p={mp} s={MS} pose={{ turn: mt, walk, leanX: lean, handL: hl, handR: hr, eyeS: 1.05, ...mf }}>{bearMan ? <Bear p={[0, 0.3 - 0.42 * give, 0.82 + 0.5 * give]} r={[-0.35 * give, 0, 0]} s={0.44} tag /> : null}</Toy>
+    <Toy look={MAN} f={f} seed={2} p={mp} s={MS} pose={{ turn: mt, walk, leanX: lean, handL: hl, handR: hr, eyeS: 1.05, ...mf }}>{bearMan ? <Bear p={[0, 0.3 - 0.42 * give, 0.82 + 0.5 * give]} r={[-0.35 * give, 0, 0]} s={0.44} tag /> : null}</Toy></>}
     {/* wet footprints: they dry... or, played backwards, vanish under his boots */}
     {[0.55, 0.8, 1.05, 1.3, 1.55].map((t, i) => (T > t ? <mesh key={i} rotation={[-Math.PI / 2, 0, 0]} position={[mix(1.35, 0.95, t / 1.75) + (i % 2 ? 0.25 : -0.25), 0.012, mix(-4.2, 0.35, (t / 1.75) * (2 - t / 1.75)) + 0.1]} scale={[0.16, 0.3, 1]}><circleGeometry args={[1, 20]} /><meshStandardMaterial color="#e8f2ff" transparent opacity={0.75} roughness={0.4} /></mesh> : null))}
   </Room>);
@@ -153,7 +154,7 @@ export const TV: React.FC<{ f: number; T: number; p?: V3; r?: V3; s?: number; ba
   {/* cart */}<RBox s={[3.6, 0.16, 2]} rad={0.06} m={mat("#3a4260", { r: 0.5, m: 0.3 })} position={[0, 1.1, -0.6]} /><RBox s={[3.6, 0.14, 2]} rad={0.06} m={mat("#3a4260", { r: 0.5, m: 0.3 })} position={[0, 0.35, -0.6]} />{[-1, 1].map((d) => [0.25, -1.45].map((z) => <group key={`${d}${z}`}><M g={cyl(0.06, 0.06, 1.1, 12)} m={mat("#8fa0c4", { r: 0.3, m: 0.6 })} position={[d * 1.65, 0.65, z]} /><Ball m={mat("#14182a")} scale={0.13} position={[d * 1.65, 0.13, z]} /></group>))}
   <group position={[0, 3.35, 0]}>
     <RBox s={[4.4, 4.4, 1.6]} rad={0.3} m={mat("#7a4a2c", { r: 0.45 })} position={[0, 0, -0.9]} /><RBox s={[4.1, 4.1, 0.3]} rad={0.25} m={mat("#1b1d2c", { r: 0.35 })} position={[0, 0, -0.16]} />
-    <group position={[0, 0.06, 0.02]}><Screen f={f}><Night T={T} f={f} mini /><TvCam p={close ? [0.4, 3.6, 9.6] : [0.2, 4.3, 13.4]} t={close ? [0.25, 2.1, -0.4] : [0.1, 2.35, -0.6]} /></Screen>
+    <group position={[0, 0.06, 0.02]}><Screen f={f}><Night T={T} f={f} /><TvCam p={close ? [0.4, 3.6, 9.6] : [0.2, 4.3, 13.4]} t={close ? [0.25, 2.1, -0.4] : [0.1, 2.35, -0.6]} /></Screen>
       {[[0, SH / 2 + 0.07, SW + 0.28, 0.14], [0, -SH / 2 - 0.07, SW + 0.28, 0.14]].map(([x, y, a, b], i) => <RBox key={i} s={[a, b, 0.2]} rad={0.06} m={mat("#2b2e44", { r: 0.3 })} position={[x, y, 0]} />)}{[-1, 1].map((d) => <RBox key={d} s={[0.14, SH + 0.28, 0.2]} rad={0.06} m={mat("#2b2e44", { r: 0.3 })} position={[d * (SW / 2 + 0.07), 0, 0]} />)}
       {badge > 0 ? <group position={[1.22, -1.38, 0.06]}><Label3 t="◀◀" w={0.8} h={0.4} glow={1} fg="#ff3b3b" fs={0.9} /><Glow p={[0, 0, 0.08]} s={1.9 * badge} c="#ff2a2a" o={0.75 * badge} /></group> : null}</group>
     {[-0.5, 0.5].map((x) => <Tube key={x} pts={[[0, 2.2, -0.8], [x * 1.4, 3.0, -0.8], [x * 2.6, 3.6, -0.8]]} rad={0.03} m={mat("#c9d2e2", { m: 0.6, r: 0.25 })} />)}

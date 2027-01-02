@@ -19,7 +19,7 @@ export const tapeT = (f: number): number => {
   if (f < A("face") - 6) return ln(f, A("winter") - 3, A("face") - 6, 4.0, 2.9);
   if (f < A("last") - 3) return ln(f, A("face") - 6, A("last") - 3, 3.0, 1.55);
   if (f < A("who") - 3) return ln(f, A("last") - 3, A("who") - 3, 2.5, 0.3);
-  return ln(f, Z("candle") + 1, A("again") - 4, 12.4, 3.6);
+  return ln(f, Z("candle") + 1, A("again") - 4, 10.0, 0.6);
 };
 const warmT = (f: number): number => {
   if (f < A("heater2") - 3) return ln(f, BR, A("heater2") - 3, 0.45, 3.2);
@@ -77,11 +77,11 @@ const Peek: S = ({ f }) => { const a = Z("say") + 3; return (<><Cam p={[mix(0.3,
 /* 15b — "No, ma'am." */
 const NoMaam: S = ({ f }) => { const a = Z("say") + 24; return (<><Cam p={[0.5, 2.6, mix(9.2, 8.0, eo(f, a, a + 45))]} t={[0, 2.35, 0]} fov={32} /><Court mood={0.7} size={4} /><Toy look={HATLESS} f={f} p={[0, 0, 0]} s={1.62} pose={{ ...holdHat, open: say(f, "m"), browAng: -0.65, brow: 0.35, smile: -0.3, yaw: wob(f - a, 1.1, 0.2) * cl((f - a) / 8), lid: 0.3, pupil: [-0.1, 0.45], pitch: 0.1 }}><Hat p={[0, 0.5, 0.72]} s={0.95} /></Toy></>); };
 /* 16 — the smallest person in the room points at the screen */
-const GirlTV: S = ({ f }) => { const a = A("candle") - 9, k = W("candle", 3) - 2; const p: V3 = [-1.5, 0.62, 1.5], s = 0.98, pt: V3 = [-0.75, 2.75, 0.6]; return (<><Cam p={[mix(-1.2, -0.2, ez(f, a, a + 60)), mix(2.3, 2.5, eo(f, a, a + 60)), mix(11.8, 9.8, ez(f, a + 12, a + 70))]} t={[mix(-0.25, -0.75, ez(f, a + 12, a + 70)), 2.3, 0.4]} fov={34} /><Court mood={0.85} keyC="#cfe0ff" key_={2.2} />
+const GirlTV: S = ({ f }) => { const a = A("candle") - 9, k = W("candle", 3) - 2; const p: V3 = [-1.5, 0.62, 1.5], s = 0.98, pt: V3 = [-0.38, 2.3, 2.15]; return (<><Cam p={[mix(-1.2, -0.2, ez(f, a, a + 60)), mix(2.3, 2.5, eo(f, a, a + 60)), mix(11.8, 9.8, ez(f, a + 12, a + 70))]} t={[mix(-0.25, -0.75, ez(f, a + 12, a + 70)), 2.3, 0.4]} fov={34} /><Court mood={0.85} keyC="#cfe0ff" key_={2.2} />
   <TV f={f} T={ln(f, a, a + 75, 12.3, 5)} p={[0.2, 0, 0]} s={0.85} close /><RBox s={[1.1, 0.62, 0.9]} rad={0.08} m={mat("#8f5230", { r: 0.5 })} position={[-1.5, 0.31, 1.5]} />
-  <Toy look={GC} f={f} p={p} s={s} pose={{ turn: 0.45, yaw: mix(0.3, 0.1, ez(f, a + 30, a + 40)), pitch: -0.12, open: say(f, "g", 1.2), mouthW: 0.34, brow: 0.9, browAng: -0.2, smile: 0.1, eyeS: 1.3, pupil: [f < a + 30 ? 0.5 : 0.1, f < a + 30 ? -0.5 : -0.1], handL: f >= k - 10 ? hand([mix(p[0] + 0.5, pt[0], sp(f, k - 10)), mix(1.5, pt[1], sp(f, k - 10)), 1.6], p, s, 0.45) : [0.3, 0, 0.5], handR: [-0.24, 0.0, 0.5] }}><Bear p={[-0.12, 0.2, 0.42]} s={0.5} /></Toy></>); };
+  <Toy look={GC} f={f} p={p} s={s} pose={{ turn: 0.45, yaw: mix(0.3, 0.1, ez(f, a + 30, a + 40)), pitch: -0.12, open: say(f, "g", 1.2), mouthW: 0.34, brow: 0.9, browAng: -0.2, smile: 0.1, eyeS: 1.3, pupil: [f < a + 30 ? 0.5 : 0.1, f < a + 30 ? -0.5 : -0.1], handL: f >= k - 10 ? hand([mix(p[0] + 0.5, pt[0], sp(f, k - 10)), mix(1.5, pt[1], sp(f, k - 10)), mix(1.9, pt[2], sp(f, k - 10))], p, s, 0.45) : [0.3, 0, 0.5], handR: [-0.24, 0.0, 0.5] }}><Bear p={[-0.12, 0.2, 0.42]} s={0.5} /></Toy></>); };
 /* 17 — silence. The candle grows. The snow goes up. */
-const CandleUp: S = ({ f }) => { const a = Z("candle") + 1, b = A("again") - 4; return <><Night T={tapeT(f)} f={f} /><Cam p={[mix(-0.3, -0.5, eo(f, a, b)), 3.3, mix(0.2, 0.1, ez(f, a, b))]} t={[-0.7, mix(3.12, 3.3, ez(f, a, b)), -2.3]} fov={36} /></>; };
+const CandleUp: S = ({ f }) => { const a = Z("candle") + 1, b = A("again") - 4; return <><Night T={tapeT(f)} f={f} empty /><Cam p={[mix(-0.3, -0.5, eo(f, a, b)), 3.3, mix(0.2, 0.1, ez(f, a, b))]} t={[-0.7, mix(3.12, 3.4, ez(f, a, b)), -2.3]} fov={36} /></>; };
 /* 18 — the judge sees it */
 const JudgeSees: S = ({ f }) => { const a = A("again") - 4, r = W("right", 1); return <JudgeShot f={f} a={a} len={36} push={2.2} pose={{ open: Math.max(say(f, "j"), 0.06), brow: 1, browAng: 0, smile: -0.1, eyeS: 1.42, pupilS: 0.72, lean: 0, leanX: 0.14, pupil: [0.1, 0.05], handL: [0.55, 0.05, 0.75], handR: [-0.55, 0.05, 0.75], squash: shk(f, a, 0.08), pitch: f >= r ? 0.05 : -0.05 }} />; };
 /* 19 — the lawyer's hand comes off the corner: ◀◀ */

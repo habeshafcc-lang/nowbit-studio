@@ -5,7 +5,7 @@ type Wd = (typeof words)[number];
 /** Short phrases (max 4 words / 20 characters), never crossing a narration line. */
 const groups: Wd[][] = (() => {
   const out: Wd[][] = []; let cur: Wd[] = [];
-  words.forEach((w, i) => { const len = cur.reduce((a, b) => a + b.t.length + 1, 0) + w.t.length; if (cur.length && (cur[0].line !== w.line || cur.length >= 4 || len > 19)) { out.push(cur); cur = []; } cur.push(w); if (/[.?!]"?$/.test(w.t) && !/\d\.$/.test(w.t) && words[i + 1]?.line !== w.line) { out.push(cur); cur = []; } });
+  words.forEach((w, i) => { const len = cur.reduce((a, b) => a + b.t.length + 1, 0) + w.t.length; if (cur.length && (cur[0].line !== w.line || ((cur.length >= 4 || len > 19) && !(w.t.length <= 3 && words[i + 1]?.line !== w.line)))) { out.push(cur); cur = []; } cur.push(w); if (/[.?!]"?$/.test(w.t) && !/\d\.$/.test(w.t) && words[i + 1]?.line !== w.line) { out.push(cur); cur = []; } });
   if (cur.length) out.push(cur); return out;
 })();
 const GOLD = /(THIEF\?|FIRST|FILLING|depends)/;
